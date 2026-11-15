@@ -11,8 +11,8 @@
 
 /* "What Differentiates Us": the three points stack on narrow screens and sit
    three across on wide ones, in the same rhythm as the team and results cards
-   further down. The section ends on the list, so it carries its own bottom
-   spacing. */
+   further down. The section ends on the results chart below the list, inside
+   this container, so the container carries the bottom spacing. */
 .diff-container {
   padding-bottom: 32px;
 }
@@ -23,6 +23,76 @@
     grid-template-columns: repeat(3, 1fr);
     column-gap: 56px;
     margin-right: 52px;
+  }
+}
+
+/* The results chart, "Admission into Top Universities…", under the list. Its
+   heading is a .text-header-diff like the list's; the figure takes over that
+   heading's side padding so the heading, chart and footnote share one left
+   edge at every width. The bars stretch with the column (to scale, 0 to 100
+   per cent); the chart and footnote stop at a readable measure on wide screens. */
+.diff-container-graph {
+  margin-top: 16px;
+  padding: 0 52px;
+}
+
+.diff-container-graph .text-header-diff {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.results-chart,
+.chart-footnote {
+  display: block;
+  max-width: 720px;
+}
+
+.results-chart .results-chart-label {
+  font-size: 15px;
+  fill: #1C1719;
+}
+
+.results-chart .results-chart-value {
+  font-size: 16px;
+  font-weight: 700;
+  fill: var(--accent-color);
+}
+
+.results-chart .results-chart-value.is-average {
+  fill: #6E6167;
+}
+
+.chart-footnote {
+  margin-top: 16px;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #6E6167;
+}
+
+@media (max-width: 500px) {
+  .diff-container-graph {
+    padding: 0 24px;
+  }
+}
+
+/* Forced colours (Windows High Contrast): the browser recolours the heading
+   and footnote, but not the SVG's fills, so on a dark theme the labels and
+   values would keep their dark ink on a near-black background. They take the
+   theme's text colour, and the two bars two theme colours that stay apart. */
+@media (forced-colors: active) {
+  .results-chart .results-chart-label,
+  .results-chart .results-chart-value,
+  .results-chart .results-chart-value.is-average {
+    fill: CanvasText;
+  }
+
+  .results-chart svg:first-of-type rect {
+    fill: Highlight;
+  }
+
+  .results-chart svg:last-of-type rect {
+    fill: GrayText;
   }
 }
 
