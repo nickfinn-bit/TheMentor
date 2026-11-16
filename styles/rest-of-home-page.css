@@ -9,28 +9,23 @@
   scroll-margin-top: var(--header-height);
 }
 
-/* "What Differentiates Us": the three points stack on narrow screens and sit
-   three across on wide ones, in the same rhythm as the team and results cards
-   further down. The section ends on the results chart below the list, inside
-   this container, so the container carries the bottom spacing. */
+/* "What Differentiates Us": the list of three points and the results chart
+   sit side by side, in two equal columns whose headings start level, and the
+   chart drops below the list once the viewport is too narrow for two columns
+   (916 px and under, where the page's other two-column sections stack too).
+   The section ends inside this container, so the container carries the
+   bottom spacing. */
 .diff-container {
   padding-bottom: 32px;
 }
 
-@media  (min-width: 1051px){
-  .diff-list {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    column-gap: 56px;
-    margin-right: 52px;
-  }
-}
-
-/* The results chart, "Admission into Top Universities…", under the list. Its
-   heading is a .text-header-diff like the list's; the figure takes over that
-   heading's side padding so the heading, chart and footnote share one left
-   edge at every width. The bars stretch with the column (to scale, 0 to 100
-   per cent); the chart and footnote stop at a readable measure on wide screens. */
+/* The results chart, "Admission into Top Universities…": beside the list on
+   wide screens, under it on narrow ones. Its heading is a .text-header-diff
+   like the list's; the figure takes over that heading's side padding so the
+   heading, chart and footnote share one left edge at every width. The bars
+   stretch with the column (to scale, 0 to 100 per cent); the chart and
+   footnote stop at 720 px, a readable measure, which only comes into play
+   when they sit under the list on a viewport wider than about 824 px. */
 .diff-container-graph {
   margin-top: 16px;
   padding: 0 52px;
@@ -39,6 +34,21 @@
 .diff-container-graph .text-header-diff {
   padding-left: 0;
   padding-right: 0;
+}
+
+/* Two columns from 917 px, where the one-column grid of the max-width: 916px
+   block below stops; the chart needs no gap above it there, so its heading
+   starts level with the list's. */
+@media (min-width: 917px) {
+  .diff-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .diff-container-graph {
+    margin-top: 0;
+  }
 }
 
 .results-chart,
