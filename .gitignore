@@ -1,6 +1,9 @@
 # Local secrets. Never commit: anything committed here is published on theunimentor.com.
 .env
 
+# The Pixel's remote-access guide (addresses, IDs, where its secrets are): local only, never published.
+PIXEL-ACCESS.md
+
 # Local-only folders, never committed, so never on theunimentor.com or in the public repository:
 # this machine's agent settings, private work, and downloaded third-party tools.
 .claude/

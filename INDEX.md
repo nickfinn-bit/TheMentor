@@ -22,5 +22,6 @@ numerical_result_summary: 8 HTML pages, 10 page scripts, 6 stylesheets, 4 data f
 - `sitemap.xml` — Every page and article for search engines, written by `tools/build-sitemap.py`.
 - `site.webmanifest` — The name, colours and icons that browsers and home screens use.
 - `REPO-STRUCTURE.png` — The picture of what goes where, drawn by `tools/build-repo-structure.py`.
-- `.gitignore` — What git leaves out: `.env` and the `.claude/`, `.private/` and `.tools/` folders.
+- `.gitignore` — What git leaves out: `.env`, `PIXEL-ACCESS.md` and the `.claude/`, `.private/` and `.tools/` folders.
 - `.env` — Local secrets, kept out of git by `.gitignore` and so never published.
+- `PIXEL-ACCESS.md` — How this PC and Server B reach the business's Pixel phone, read its battery and set the links up again, kept out of git by `.gitignore` and so never published.
